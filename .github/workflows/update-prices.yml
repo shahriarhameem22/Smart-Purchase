@@ -1,0 +1,23 @@
+# Starts a price update and alert check every 30 minutes (needed on Render's free plan).
+name: Update prices
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Start the update
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Add the secrets API_URL and CRON_SECRET first (README, step 5)."; exit 0
+          fi
+          # The free server may be asleep, so wait for it and retry
+          curl --fail --silent --show-error --max-time 120 --retry 3 --retry-delay 20 --retry-all-errors \
+            -X POST "${API_URL%/}/api/internal/update" -H "X-Cron-Secret: $CRON_SECRET"

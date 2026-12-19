@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #f4f9ff; --card: #ffffff; --soft: #eaf3ff; --line: #dbe8f8;
+  --ink: #0b1f3f; --muted: #52668a; --brand: #0a66f5; --brand-deep: #0752cc;
+  --good: #0a7a50; --good-soft: #def7ec; --bad: #c01648; --bad-soft: #ffe6ed; --warn: #955300; --warn-soft: #fff1d9;
+  --mark: #0a66f5; --mark-good: #12996a; --sky: #d9eaff;
+}
+.dark {
+  --page: #0a1426; --card: #111f37; --soft: #18294a; --line: #243a5e;
+  --ink: #eaf1fd; --muted: #a0b2d0; --brand: #5b9bff; --brand-deep: #82b3ff;
+  --good: #58d6a2; --good-soft: #10382c; --bad: #ff8fab; --bad-soft: #43182a; --warn: #ffc46b; --warn-soft: #3d2c10;
+  --mark: #4a8ff8; --mark-good: #1f9d70; --sky: #14294c; color-scheme: dark;
+}
+@theme inline {
+  --color-page: var(--page); --color-card: var(--card); --color-soft: var(--soft); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-brand: var(--brand); --color-brand-deep: var(--brand-deep);
+  --color-good: var(--good); --color-good-soft: var(--good-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn); --color-warn-soft: var(--warn-soft);
+  --font-sans: "Figtree Variable", "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif;
+}
+@layer base {
+  * { border-color: var(--line); }
+  body { background: var(--page); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+  button, select, summary, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  input[type="checkbox"], input[type="radio"] { accent-color: #0a66f5; width: 17px; height: 17px; flex: none; }
+}
+@layer components {
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 18px;
+    border-radius: 10px; font-weight: 600; border: 1px solid transparent; text-align: center; }
+  .btn-main { background: #0a66f5; color: #fff; } .btn-main:hover:not(:disabled) { background: #0752cc; }
+  .btn-line { border-color: var(--line); background: var(--card); color: var(--brand); } .btn-line:hover:not(:disabled) { background: var(--soft); }
+  .btn-sm { min-height: 36px; padding: 5px 14px; font-size: 14px; white-space: nowrap; }
+  .field { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+  .field::placeholder { color: var(--muted); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 15px; border-radius: 99px; background: var(--soft); font-weight: 500; font-size: 14px; white-space: nowrap; }
+  .chip:hover { background: var(--sky); } .chip-on, .chip-on:hover { background: #0a66f5; color: #fff; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .link { color: var(--brand); font-weight: 600; } .link:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+.shimmer { background: linear-gradient(90deg, var(--soft) 25%, var(--sky) 50%, var(--soft) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.range { position: absolute; inset: 0; width: 100%; appearance: none; background: none; pointer-events: none; }
+.range::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--card); border: 3px solid #0a66f5; cursor: grab; }
+.range::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid #0a66f5; cursor: grab; }
+dialog::backdrop { background: rgb(6 16 36 / 0.55); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,15 @@
+{
+  "name": "smartpurchase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swr": "^2.5.1"
+  },
+  "devDependencies": { "@tailwindcss/postcss": "^4.3.5", "tailwindcss": "^4.3.5" }
+}
